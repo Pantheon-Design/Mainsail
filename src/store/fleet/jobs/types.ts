@@ -103,6 +103,8 @@ export interface FleetJobItem {
     nozzle_diameter: number | null
     /** slicer print time per run (seconds): file-name token or operator input; null = unknown */
     print_time_secs: number | null
+    /** true = scheduler weight check needs exactly filament_grams (no safety margin); older daemons omit it */
+    skip_weight_margin?: boolean
     notes: string | null
     created_at: string
     updated_at: string
@@ -404,6 +406,8 @@ export interface JobItemCreatePayload {
     nozzle_diameter?: number | null
     /** seconds per run; null = the daemon parses the `12h0m` file-name token */
     print_time_secs?: number | null
+    /** true = scheduler weight check uses the exact grams (no safety margin); default false */
+    skip_weight_margin?: boolean
     notes?: string | null
     /** false = the daemon must NOT read the gcode footer to fill blanks (UI prefills from the file name only) */
     autofill_from_gcode?: boolean
@@ -418,6 +422,7 @@ export interface JobItemUpdatePayload {
     filament_grams?: number | null
     nozzle_diameter?: number | null
     print_time_secs?: number | null
+    skip_weight_margin?: boolean
     notes?: string | null
     autofill_from_gcode?: boolean
 }

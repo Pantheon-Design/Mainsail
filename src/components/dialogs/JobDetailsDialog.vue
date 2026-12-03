@@ -132,6 +132,7 @@
                         <v-chip x-small class="mr-1">{{ item.nozzle_diameter ? item.nozzle_diameter + ' mm nozzle' : 'any nozzle' }}</v-chip>
                         <v-chip v-if="item.filament_grams" x-small class="mr-1">{{ item.filament_grams }} g</v-chip>
                         <v-chip v-if="item.print_time_secs" x-small class="mr-1" title="print time per run (from the file name or the job form)">{{ formatHoursDh(item.print_time_secs) }} / run</v-chip>
+                        <v-chip v-if="item.skip_weight_margin" x-small color="warning" outlined class="mr-1" title="weight check uses the exact grams, no safety margin">no weight margin</v-chip>
                         <v-spacer />
                         <span class="text-caption">
                             {{ item.success_count }} / {{ item.total_runs }} done

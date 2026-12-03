@@ -157,6 +157,16 @@
                                         :color="printTimeSecs(it) === null ? 'warning' : undefined"
                                         :error="!!it.print_time && printTimeSecs(it) === null" />
                                 </v-col>
+                                <v-col cols="12">
+                                    <v-switch
+                                        v-model="it.skip_weight_margin"
+                                        label="Skip weight safety margin check"
+                                        hint="On: the scheduler only needs the exact grams on the spool (no safety reserve)"
+                                        persistent-hint
+                                        dense
+                                        inset
+                                        class="mt-0 pt-0" />
+                                </v-col>
                             </v-row>
                             <!-- PO: which parts this plate produces -->
                             <div v-if="po" class="mt-2">
@@ -241,6 +251,8 @@ interface ItemRow {
     nozzle_diameter: number | string | null
     /** print time per run as typed (`12h 30m`); parsed to seconds on save */
     print_time: string
+    /** true = scheduler weight check uses the exact grams (no safety margin) */
+    skip_weight_margin: boolean
     saving: boolean
     /** JSON of the payload as last persisted (edit mode); used to detect changes on Save. */
     persisted: string | null
@@ -437,6 +449,7 @@ export default class JobFormDialog extends Vue {
             filament_grams: i.filament_grams,
             nozzle_diameter: i.nozzle_diameter,
             print_time: formatPrintTimeInput(i.print_time_secs),
+            skip_weight_margin: !!i.skip_weight_margin,
             saving: false,
             persisted: null,
             parts: (i.parts ?? []).map((l) => ({ part_id: l.part_id, qty_per_run: l.qty_per_run })),
@@ -463,6 +476,7 @@ export default class JobFormDialog extends Vue {
                 filament_grams: hint.filament_grams,
                 nozzle_diameter: hint.nozzle_diameter,
                 print_time: formatPrintTimeInput(hint.print_time_secs),
+                skip_weight_margin: false,
                 saving: false,
                 persisted: null,
                 parts: this.defaultParts(),
@@ -499,6 +513,7 @@ export default class JobFormDialog extends Vue {
             // 0 / blank -> null: the daemon then keeps the stored value (edit) or
             // parses the `12h0m` token from the file name (create); still never the contents.
             print_time_secs: this.printTimeSecs(row),
+            skip_weight_margin: !!row.skip_weight_margin,
             // Blank fields stay blank; the daemon must not read the gcode footer.
             autofill_from_gcode: false,
         }
