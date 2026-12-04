@@ -88,6 +88,9 @@
                         <div class="d-flex align-center mb-2">
                             <span class="text-subtitle-1">G-code files</span>
                             <v-spacer />
+                            <v-btn small outlined class="mr-2" @click="gcodesDialog = true">
+                                <v-icon small left>{{ mdiCloudUploadOutline }}</v-icon> Upload gcode
+                            </v-btn>
                             <v-btn small outlined color="primary" @click="pickerDialog = true">
                                 <v-icon small left>{{ mdiFilePlus }}</v-icon> Add files
                             </v-btn>
@@ -211,6 +214,30 @@
                 </v-card-actions>
             </v-card>
         </v-dialog>
+
+        <v-dialog v-model="gcodesDialog" max-width="1300" width="90vw" scrollable>
+            <v-card>
+                <v-card-title>
+                    <v-icon left>{{ mdiFileDocumentMultipleOutline }}</v-icon>
+                    Fleet G-code files
+                    <v-spacer />
+                    <v-btn icon title="Close" @click="gcodesDialog = false">
+                        <v-icon>{{ mdiClose }}</v-icon>
+                    </v-btn>
+                </v-card-title>
+                <v-divider />
+                <v-card-text class="pa-0">
+                    <fleet-gcode-manager v-if="gcodesDialog" />
+                </v-card-text>
+                <v-divider />
+                <v-card-actions>
+                    <span class="text-caption text--secondary">Uploaded files can then be added to this job with "Add files".</span>
+                    <v-spacer />
+                    <v-btn text @click="gcodesDialog = false">Close</v-btn>
+                    <v-btn color="primary" text @click="openPickerFromGcodes">Add files</v-btn>
+                </v-card-actions>
+            </v-card>
+        </v-dialog>
     </v-dialog>
 </template>
 
@@ -218,8 +245,19 @@
 import Vue from 'vue'
 import Component from 'vue-class-component'
 import { Prop, Watch } from 'vue-property-decorator'
-import { mdiAccountPlus, mdiCalendar, mdiDelete, mdiFile, mdiFileDocumentOutline, mdiFilePlus } from '@mdi/js'
+import {
+    mdiAccountPlus,
+    mdiCalendar,
+    mdiClose,
+    mdiCloudUploadOutline,
+    mdiDelete,
+    mdiFile,
+    mdiFileDocumentMultipleOutline,
+    mdiFileDocumentOutline,
+    mdiFilePlus,
+} from '@mdi/js'
 import FleetGcodePicker from '@/components/FleetGcodePicker.vue'
+import FleetGcodeManager from '@/components/FleetGcodeManager.vue'
 import GcodePartLinksEditor from '@/components/po/GcodePartLinksEditor.vue'
 import { PoPartOption, cleanLinks, poPartOptions, suggestRuns } from '@/components/po/poFormat'
 import { FleetPoDetail, PartLinkPayload } from '@/store/fleet/purchaseOrders/types'
@@ -264,12 +302,15 @@ interface ItemRow {
 
 let rowSeq = 0
 
-@Component({ components: { FleetGcodePicker, GcodePartLinksEditor } })
+@Component({ components: { FleetGcodePicker, FleetGcodeManager, GcodePartLinksEditor } })
 export default class JobFormDialog extends Vue {
     mdiAccountPlus = mdiAccountPlus
     mdiCalendar = mdiCalendar
+    mdiClose = mdiClose
+    mdiCloudUploadOutline = mdiCloudUploadOutline
     mdiDelete = mdiDelete
     mdiFile = mdiFile
+    mdiFileDocumentMultipleOutline = mdiFileDocumentMultipleOutline
     mdiFileDocumentOutline = mdiFileDocumentOutline
     mdiFilePlus = mdiFilePlus
 
@@ -287,6 +328,7 @@ export default class JobFormDialog extends Vue {
     quickAdd = { show: false, name: '', saving: false }
     dueMenu = false
     pickerDialog = false
+    gcodesDialog = false
     saving = false
     error = ''
 
@@ -455,6 +497,11 @@ export default class JobFormDialog extends Vue {
             parts: (i.parts ?? []).map((l) => ({ part_id: l.part_id, qty_per_run: l.qty_per_run })),
             partsPersisted: null,
         }
+    }
+
+    openPickerFromGcodes() {
+        this.gcodesDialog = false
+        this.pickerDialog = true
     }
 
     async onFilesSelected(paths: string[]) {
