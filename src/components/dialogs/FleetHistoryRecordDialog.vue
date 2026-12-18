@@ -63,6 +63,8 @@
                     </tbody>
                 </v-simple-table>
 
+                <history-job-link :record-id="record.id" />
+
                 <!-- Spool info (if spool_qr_code is linked) -->
                 <div v-if="spool" class="mb-4">
                     <span class="text-subtitle-2 font-weight-bold">Spool</span>
@@ -134,6 +136,7 @@ import Component from 'vue-class-component'
 import { Prop, Watch } from 'vue-property-decorator'
 import { mdiClose, mdiDownload } from '@mdi/js'
 import { FleetHistoryRecord } from '@/store/fleet/history/types'
+import HistoryJobLink from '@/components/po/HistoryJobLink.vue'
 
 /**
  * The Fleet History "Job Detail" view for one fleet_print_history record
@@ -141,7 +144,7 @@ import { FleetHistoryRecord } from '@/store/fleet/history/types'
  * History Jobs tab and the job run view under Jobs, so both show exactly
  * the same record.
  */
-@Component
+@Component({ components: { HistoryJobLink } })
 export default class FleetHistoryRecordDialog extends Vue {
     mdiClose = mdiClose
     mdiDownload = mdiDownload

@@ -316,6 +316,8 @@
                         </tbody>
                     </v-simple-table>
 
+                    <history-job-link :record-id="detailJob.id" />
+
                     <!-- Spool info -->
                     <div v-if="detailSpool" class="mb-4">
                         <span class="text-subtitle-2 font-weight-bold">Spool</span>
@@ -415,9 +417,10 @@ import { warmScanKeyboard } from '@/plugins/scanFocus'
 import { mdiMagnifyCheck } from '@/plugins/customIcons'
 import AddPartScanMode from '@/components/scan/AddPartScanMode.vue'
 import QcScanMode from '@/components/scan/QcScanMode.vue'
+import HistoryJobLink from '@/components/po/HistoryJobLink.vue'
 import axios from 'axios'
 
-@Component({ components: { AddPartScanMode, QcScanMode } })
+@Component({ components: { AddPartScanMode, QcScanMode, HistoryJobLink } })
 export default class FleetPartsPanel extends Vue {
     mdiCog = mdiCog
     mdiQrcodeScan = mdiQrcodeScan

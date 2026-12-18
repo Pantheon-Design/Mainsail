@@ -206,7 +206,23 @@
                     <template #item.completed_at="{ item }">{{ formatDateTime(item.completed_at) }}</template>
                     <template #item.print_duration_secs="{ item }">{{ formatDuration(item.print_duration_secs) }}</template>
                     <template #item.qc_status="{ item }">
-                        <v-chip v-if="item.qc_status" x-small :color="item.qc_status === 'pass' ? 'green' : 'red'" text-color="white">{{ item.qc_status }}</v-chip>
+                        <v-tooltip v-if="item.qc_status" bottom :disabled="!(item.qc_parts && item.qc_parts.length)">
+                            <template #activator="{ on }">
+                                <v-chip
+                                    x-small
+                                    :color="item.qc_status === 'pass' ? 'green' : item.qc_status === 'fail' ? 'red' : 'orange'"
+                                    text-color="white"
+                                    v-on="on">
+                                    {{ item.qc_status }}<template v-if="item.qc_failed_parts && item.qr_parts">
+                                        {{ item.qc_failed_parts }}/{{ item.qr_parts }}</template>
+                                </v-chip>
+                            </template>
+                            <div v-for="p in item.qc_parts || []" :key="p.id">
+                                {{ p.qr_code }}: {{ p.qc_status || 'not checked' }}<template v-if="p.qc_note"> · {{ p.qc_note }}</template>
+                                <template v-if="p.qc_inspector"> ({{ p.qc_inspector }})</template>
+                            </div>
+                        </v-tooltip>
+                        <span v-else-if="item.qr_parts" class="text--secondary">{{ item.qr_parts }} part{{ item.qr_parts === 1 ? '' : 's' }}</span>
                         <span v-else class="text--secondary">—</span>
                     </template>
                     <template #item.error="{ item }">
@@ -360,7 +376,7 @@ export default class JobDetailsDialog extends Vue {
         { text: 'Dispatched', value: 'dispatched_at', width: 150 },
         { text: 'Completed', value: 'completed_at', width: 150 },
         { text: 'Duration', value: 'print_duration_secs', width: 90 },
-        { text: 'QC', value: 'qc_status', width: 70 },
+        { text: 'QC', value: 'qc_status', width: 90 },
         { text: 'Error', value: 'error' },
     ]
 

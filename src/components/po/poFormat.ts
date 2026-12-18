@@ -267,7 +267,9 @@ export function timelineView(e: FleetPoTimelineEntry, partName?: (id: number) =>
             return {
                 icon: 'qc',
                 color: 'error',
-                text: `QC failed${e.qc_inspector ? ' (' + e.qc_inspector + ')' : ''} on ${
+                text: `QC failed${
+                    e.qc_failed_parts ? ` (${e.qc_failed_parts}${e.qr_parts ? '/' + e.qr_parts : ''} parts)` : ''
+                }${e.qc_inspector ? ' (' + e.qc_inspector + ')' : ''} on ${
                     e.printer_hostname ?? '?'
                 }: ${partsText(e.parts ?? [])} ${runCtx}`,
             }

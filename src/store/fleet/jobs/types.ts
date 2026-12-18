@@ -87,9 +87,12 @@ export interface FleetJob {
     qty_done: number
     qty_active: number
     qty_failed: number
-    /** completed runs whose linked history has a QC verdict */
+    /** completed runs with a QC verdict (from their QR-linked part rows; any failed part fails the run) */
     qty_qc_passed: number
     qty_qc_failed: number
+    /** QR-linked part rows of completed runs: failed / with any verdict (older daemons omit) */
+    qty_qc_failed_parts?: number
+    qty_qc_checked_parts?: number
 }
 
 export interface FleetJobItem {
@@ -115,6 +118,8 @@ export interface FleetJobItem {
     cancelled_count: number
     qc_passed: number
     qc_failed: number
+    /** failed QR-linked part rows across the item's runs (older daemons omit) */
+    qc_failed_parts?: number
     /** quantity (runs per copy) × job.quantity */
     total_runs: number
     runs_per_copy: number
@@ -155,13 +160,30 @@ export interface FleetJobRun {
     print_duration_secs: number | null
     total_duration_secs: number | null
     filament_used_mm: number | null
+    /** run verdict: any failed part -> fail; else any passed part -> pass; else the base row's own verdict */
     qc_status: string | null
     qc_inspector: string | null
     qc_date: string | null
+    /** QR-linked part rows of the run (older daemons omit) */
+    qc_failed_parts?: number | null
+    qc_passed_parts?: number | null
+    qr_parts?: number | null
+    qc_parts?: FleetRunQcPart[]
+    po_id?: number | null
+    po_number?: string | null
     parts_printed: number | null
     parts_passed: number | null
     history_start_time: string | null
     history_end_time: string | null
+}
+
+export interface FleetRunQcPart {
+    id: string
+    qr_code: string
+    qc_status: string | null
+    qc_note: string | null
+    qc_inspector: string | null
+    qc_date: string | null
 }
 
 export interface FleetJobDetail {

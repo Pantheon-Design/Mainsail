@@ -113,7 +113,9 @@
                                 </span>
                             </template>
                             <span>
-                                {{ item.qty_qc_failed }} of {{ item.qty_qc_passed + item.qty_qc_failed }} QC-checked runs failed.
+                                {{ item.qty_qc_failed }} of {{ item.qty_qc_passed + item.qty_qc_failed }} QC-checked runs failed<template
+                                    v-if="item.qty_qc_checked_parts">
+                                    ({{ item.qty_qc_failed_parts }} of {{ item.qty_qc_checked_parts }} parts)</template>.
                                 They still count as complete; check the parts in Fleet History.
                             </span>
                         </v-tooltip>

@@ -292,6 +292,9 @@ export interface FleetPoTimelineEntry {
     parts?: { part_id: number; part_name: string | null; qty: number }[]
     error?: string | null
     qc_inspector?: string | null
+    /** qc_failed: failed QR-linked part rows of the run / all of its part rows (null = whole-run verdict) */
+    qc_failed_parts?: number | null
+    qr_parts?: number | null
 }
 
 // -- Request payloads -----------------------------------------------------------
