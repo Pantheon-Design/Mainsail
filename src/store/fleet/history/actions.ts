@@ -147,7 +147,7 @@ export const actions: ActionTree<FleetHistoryState, RootState> = {
         return records.filter((r: any) => r.status !== 'in_progress')
     },
 
-    async linkQrCode({ state, commit, rootGetters }, payload: { printer_hostname: string; moonraker_job_id: string; qr_code: string }) {
+    async linkQrCode({ state, commit, rootGetters }, payload: { printer_hostname: string; moonraker_job_id: string; qr_code: string; source?: string }) {
         const baseUrl = rootGetters['gui/fleetDaemonUrl']
         try {
             if (state.devMode) console.log('linkQrCode request:', `POST ${baseUrl}/history/qr-link`, payload)

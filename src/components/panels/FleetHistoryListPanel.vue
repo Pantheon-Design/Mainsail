@@ -538,6 +538,7 @@ export default class FleetHistoryListPanel extends Vue {
                 printer_hostname: this.addPartJob.printer_hostname,
                 moonraker_job_id: this.addPartJob.moonraker_job_id,
                 qr_code: qr,
+                source: 'mainsail_history',
             })
             // Safely add to store if response looks valid
             if (response.data?.id) {

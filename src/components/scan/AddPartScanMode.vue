@@ -726,6 +726,7 @@ export default class AddPartScanMode extends Vue {
                 printer_hostname: this.addPartSelectedPrinter,
                 moonraker_job_id: this.addPartSelectedJob.moonraker_job_id,
                 qr_code: scanned,
+                source: 'mainsail_add_part',
             })
             const jobName = this.addPartSelectedJob.filename || this.addPartSelectedJob.moonraker_job_id
             this.addPartFeedback('success', `Part ${scanned} registered to ${jobName}`)

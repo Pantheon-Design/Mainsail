@@ -26,6 +26,8 @@ export interface FleetHistoryRecord {
     qc_note: string | null
     qr_code: string | null
     qr_linked_at: string | null
+    qr_link_source?: string | null
+    qr_link_client?: string | null
     spool_qr_code: string | null
     gcode_archive_hash: string | null
     telemetry_archive_path: string | null

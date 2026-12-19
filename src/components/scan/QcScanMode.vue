@@ -488,7 +488,7 @@ export default class QcScanMode extends Vue {
                 id: this.qcSelectedRecord.id,
                 qc_status: result,
                 qc_inspector: this.qcInspector,
-                qc_date: new Date().toISOString().slice(0, 10),
+                qc_date: new Date().toISOString(),
             })
             const updated = await this.$store.dispatch('fleet/history/searchByQrCode', this.qcSelectedRecord.qr_code)
             if (updated) this.qcSelectedRecord = updated

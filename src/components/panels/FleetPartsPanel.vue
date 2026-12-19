@@ -355,6 +355,7 @@
                             <tr>
                                 <th>QR Code</th>
                                 <th>Linked At</th>
+                                <th>Linked Via</th>
                                 <th>QC Status</th>
                                 <th>QC Inspector</th>
                                 <th>QC Date</th>
@@ -365,6 +366,7 @@
                             <tr v-for="part in detailParts" :key="part.id" :class="{ 'primary--text font-weight-bold': detailClickedPart && part.id === detailClickedPart.id }">
                                 <td>{{ part.qr_code }}</td>
                                 <td>{{ part.qr_linked_at ? new Date(part.qr_linked_at).toLocaleString() : '—' }}</td>
+                                <td :title="part.qr_link_client || ''">{{ part.qr_link_source || '—' }}</td>
                                 <td>
                                     <v-chip v-if="part.qc_status" x-small :color="part.qc_status === 'pass' ? 'success' : part.qc_status === 'fail' ? 'error' : 'warning'" dark>
                                         {{ part.qc_status }}
@@ -742,7 +744,7 @@ export default class FleetPartsPanel extends Vue {
 
     async saveQC(item: FleetHistoryRecord, qcStatus: string | null) {
         try {
-            await this.$store.dispatch('fleet/history/updateQC', { id: item.id, qc_status: qcStatus ?? '', qc_date: new Date().toISOString().slice(0, 10) })
+            await this.$store.dispatch('fleet/history/updateQC', { id: item.id, qc_status: qcStatus ?? '', qc_date: new Date().toISOString() })
             this.showSnackbar('QC saved', 'success')
         } catch {
             this.showSnackbar('Failed to save QC', 'error')
